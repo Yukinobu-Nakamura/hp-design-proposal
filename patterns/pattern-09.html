@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<title>【デザイン見本】中村幸信公式ホームページ</title>
+<link rel="icon" href="../assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Color+Emoji&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  /* Soft Pastel v3 — 地:ブラッシュ / 文字:墨 / 主色:ローズ / 補色:バター・ミント(面のみ) */
+  :root{
+    --base:#fdf3f0;
+    --tint:#f8e4e9;
+    --butter:#fff4d6;
+    --mint:#e2f3ec;
+    --lav:#eee8f7;
+    --white:#ffffff;
+    --ink:#4a4550;
+    --ink-soft:#6a6470;
+    --rose:#d96d85;
+    --cta:#b8445f;
+    --cta-dark:#9c3850;
+    --rose-text:#a83f5b;
+    --line:rgba(74,69,80,.14);
+    --wrap:1160px;
+    --head:'Zen Maru Gothic',sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'M PLUS Rounded 1c',sans-serif;color:var(--ink);background:var(--white);font-size:17px;line-height:1.9;font-weight:500;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+  img{max-width:100%;display:block;}
+  a{color:inherit;text-decoration:none;}
+  ul,ol{list-style:none;}
+  p,li,label{text-wrap:pretty;}
+  h1,h2,h3,h4{font-family:var(--head);font-feature-settings:"palt";line-height:1.4;color:var(--ink);}
+  h2,h3{text-wrap:balance;}
+  :focus-visible{outline:3px solid var(--cta);outline-offset:3px;border-radius:8px;}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 40px;}
+  section{padding:120px 0;position:relative;}
+  .emoji{font-family:'Noto Color Emoji',sans-serif;line-height:1;}
+
+  /* 見出し */
+  .sec-head{text-align:center;margin-bottom:56px;}
+  .sec-head .en{display:block;font-family:var(--head);font-weight:700;font-size:14px;letter-spacing:.3em;color:var(--rose-text);text-transform:uppercase;}
+  .sec-head h2{margin-top:8px;font-size:clamp(30px,3.2vw,42px);font-weight:900;letter-spacing:.06em;}
+  .sec-head h2::after{content:"";display:block;width:56px;height:10px;margin:14px auto 0;background:radial-gradient(circle,var(--rose) 4px,transparent 5px) 0 0/18.6px 10px repeat-x;}
+  .sec-head p{margin:20px auto 0;max-width:40em;}
+
+  /* 波 */
+  .wave{display:block;width:100%;height:72px;}
+  .wave path{fill:currentColor;}
+
+  /* ボタン */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 36px;border-radius:999px;border:2px solid transparent;font-family:var(--head);font-weight:700;font-size:17px;letter-spacing:.04em;cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn-cta{background:var(--cta);color:#fff;box-shadow:0 6px 0 var(--cta-dark);}
+  .btn-cta:hover{background:var(--cta-dark);box-shadow:0 4px 0 #7f2d41;}
+  .btn-ghost{background:var(--white);color:var(--rose-text);border-color:var(--rose);}
+  .btn-ghost:hover{background:var(--tint);}
+  .btn-block{width:100%;}
+
+  /* ===== header ===== */
+  header{position:absolute;top:0;left:0;right:0;z-index:50;}
+  .nav{max-width:1320px;margin:0 auto;height:92px;padding:0 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:900;font-size:22px;letter-spacing:.06em;white-space:nowrap;}
+  .logo__badge{width:36px;height:36px;border-radius:50%;background:var(--cta);color:#fff;display:grid;place-items:center;font-size:16px;}
+  .nav__links{display:flex;align-items:center;gap:4px;}
+  .nav__links > a{font-size:15px;font-weight:700;letter-spacing:.04em;padding:10px 12px;border-radius:999px;transition:background .2s ease,color .2s ease;white-space:nowrap;}
+  .nav__links > a:hover{background:var(--tint);color:var(--rose-text);}
+  .nav__links > a.cta{background:var(--cta);color:#fff;padding:0 24px;min-height:48px;display:inline-flex;align-items:center;margin:0 4px;}
+  .nav__links > a.cta:hover{background:var(--cta-dark);color:#fff;}
+  .sns{display:flex;align-items:center;gap:4px;}
+  .nav__links .sns{margin-left:12px;padding-left:12px;border-left:1px solid var(--line);}
+  .sns a{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;transition:background .2s ease;}
+  .sns a:hover{background:var(--tint);}
+  .sns svg{width:18px;height:18px;fill:var(--ink);}
+  .burger{display:none;width:48px;height:48px;border-radius:50%;border:none;background:var(--white);box-shadow:0 0 0 1.5px var(--tint);cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:5px;}
+  .burger span{width:20px;height:2px;border-radius:2px;background:var(--ink);transition:transform .3s ease,opacity .3s ease;}
+  .burger.on span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .burger.on span:nth-child(2){opacity:0;}
+  .burger.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+  .m-menu{display:none;margin:0 16px;background:var(--white);border-radius:24px;padding:8px 20px 16px;box-shadow:0 12px 32px rgba(74,69,80,.14);}
+  .m-menu.open{display:block;}
+  .m-menu > a{display:block;padding:14px 8px;font-weight:700;font-size:17px;border-bottom:1px dashed var(--tint);}
+  .m-menu > a.cta{color:var(--rose-text);}
+  .m-menu .sns{margin-top:12px;}
+
+  /* ===== hero ===== */
+  .hero{position:relative;background:var(--base);overflow:hidden;}
+  .hero__inner{position:relative;max-width:1240px;margin:0 auto;padding:0 40px;display:grid;grid-template-columns:1fr 1.05fr;gap:40px;min-height:max(720px,min(calc(100vh - 56px),880px));}
+  .hero__visual{position:relative;align-self:stretch;}
+  .hero__circle{position:absolute;left:50%;bottom:40px;transform:translateX(-50%);width:min(520px,92%);aspect-ratio:1;border-radius:50%;background:#f7d9e0;}
+  .hero__circle::before{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:var(--butter);left:-28px;top:40px;}
+  .hero__circle::after{content:"";position:absolute;width:76px;height:76px;border-radius:50%;background:var(--mint);right:-6px;top:110px;}
+  .hero__portrait{position:absolute;left:50%;bottom:0;transform:translateX(-50%);height:86%;width:auto;max-width:none;-webkit-mask-image:linear-gradient(#000 80%,transparent 99%);mask-image:linear-gradient(#000 80%,transparent 99%);}
+  .hero__txt{align-self:center;padding:120px 0 96px;position:relative;z-index:2;}
+  .bubble{position:relative;display:inline-block;background:var(--white);color:var(--rose-text);font-family:var(--head);font-weight:900;font-size:18px;letter-spacing:.06em;padding:10px 24px;border-radius:999px;box-shadow:0 0 0 2px var(--tint);}
+  .bubble::after{content:"";position:absolute;left:-14px;bottom:10px;width:22px;height:18px;background:var(--white);clip-path:polygon(100% 0,0 100%,70% 100%);}
+  .hero__name{margin-top:24px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;}
+  .hero__name b{font-family:var(--head);font-weight:900;font-size:30px;letter-spacing:.12em;line-height:1.2;}
+  .hero__name span{font-size:15px;letter-spacing:.22em;color:var(--ink-soft);}
+  .hero h1{margin-top:16px;font-size:clamp(38px,5.2vw,78px);font-weight:900;line-height:1.25;letter-spacing:.02em;}
+  .hero h1 .l{display:block;white-space:nowrap;}
+  .hero h1 .hl{color:var(--rose-text);background:linear-gradient(transparent 68%,var(--butter) 68%,var(--butter) 94%,transparent 94%);padding:0 .04em;}
+  .hero__sub{margin-top:28px;font-size:18px;color:var(--ink-soft);}
+  .btn-row{margin-top:32px;display:flex;flex-wrap:wrap;gap:16px;}
+  .study{margin-top:32px;display:inline-flex;align-items:center;gap:14px;background:var(--white);border-radius:24px;padding:10px 28px 10px 10px;box-shadow:0 0 0 2px var(--tint);transition:transform .2s ease,box-shadow .2s ease;}
+  .study:hover{transform:translateY(-2px);box-shadow:0 0 0 2px var(--rose);}
+  .study img{width:56px;height:56px;border-radius:16px;background:var(--butter);padding:4px;object-fit:contain;}
+  .study b{display:block;font-family:var(--head);font-weight:700;font-size:16px;color:var(--rose-text);line-height:1.5;}
+  .study small{display:block;font-size:14px;color:var(--ink-soft);line-height:1.5;}
+
+  /* ===== KPI ===== */
+  .kpi{padding:56px 0 112px;background:var(--white);}
+  .kpi__grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;max-width:1000px;margin:0 auto;}
+  .kpi__item{aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--tint);}
+  .kpi__item:nth-child(2){background:var(--butter);}
+  .kpi__item:nth-child(3){background:var(--mint);}
+  .kpi__item:nth-child(4){background:var(--lav);}
+  .kpi__item .num{font-family:var(--head);font-weight:900;font-size:clamp(44px,4.4vw,60px);line-height:1.1;color:var(--rose-text);}
+  .kpi__item .num small{font-size:.36em;font-weight:900;margin-left:2px;color:var(--ink);}
+  .kpi__item .label{margin-top:6px;font-size:16px;font-weight:700;}
+
+  /* ===== about ===== */
+  .about{background:var(--butter);padding:96px 0 120px;}
+  .about__inner{display:grid;grid-template-columns:1.15fr 1fr;gap:72px;align-items:center;}
+  .about__photo{position:relative;}
+  .about__photo::before{content:"";position:absolute;right:-24px;top:-24px;width:160px;height:160px;background:radial-gradient(circle,var(--rose) 3px,transparent 4px) 0 0/20px 20px;opacity:.5;}
+  .about__photo img{position:relative;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 18%;border-radius:40px;border:8px solid var(--white);}
+  .about__badge{position:absolute;left:24px;bottom:-22px;background:var(--cta);color:#fff;font-family:var(--head);font-weight:700;font-size:16px;letter-spacing:.06em;padding:10px 24px;border-radius:999px;}
+  .about__txt h3{font-size:34px;font-weight:900;letter-spacing:.1em;}
+  .about__title{display:inline-block;margin-top:8px;background:var(--white);color:var(--rose-text);font-weight:700;font-size:15px;padding:4px 18px;border-radius:999px;}
+  .about__txt > p{margin-top:24px;max-width:34em;}
+  .say{position:relative;margin-top:28px;background:var(--white);border-radius:28px;padding:24px 28px;max-width:34em;}
+  .say::before{content:"";position:absolute;left:-16px;top:32px;width:24px;height:22px;background:var(--white);clip-path:polygon(100% 0,0 50%,100% 100%);}
+  .about__txt .btn{margin-top:32px;}
+
+  /* ===== policy ===== */
+  .policy{background:var(--white);}
+  .policy__grid{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;}
+  .p-card{border-radius:32px;overflow:hidden;background:var(--white);box-shadow:0 0 0 2px var(--tint);transition:transform .25s ease,box-shadow .25s ease;}
+  .p-card:hover{transform:translateY(-4px);box-shadow:0 0 0 2px var(--rose);}
+  .p-card__top{display:flex;align-items:center;gap:18px;padding:28px 32px;background:var(--base);}
+  .p-card:nth-child(2) .p-card__top{background:var(--butter);}
+  .p-card:nth-child(3) .p-card__top{background:var(--mint);}
+  .p-card:nth-child(4) .p-card__top{background:var(--lav);}
+  .p-card__no{flex-shrink:0;width:60px;height:60px;border-radius:50%;background:var(--cta);color:#fff;display:grid;place-items:center;font-family:var(--head);font-weight:900;font-size:22px;}
+  .p-card h3{font-size:clamp(21px,2vw,26px);font-weight:900;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;}
+  .p-card p{padding:24px 32px 32px;}
+
+  /* ===== news + blog ===== */
+  .feed{background:var(--base);}
+  .news__item{display:flex;align-items:center;gap:18px;flex-wrap:wrap;background:var(--white);border-radius:999px;padding:20px 36px;max-width:820px;margin:0 auto;position:relative;}
+  .news__item::after{content:"";position:absolute;left:64px;bottom:-14px;width:24px;height:16px;background:var(--white);clip-path:polygon(0 0,100% 0,20% 100%);}
+  .news__date{font-family:var(--head);font-weight:900;color:var(--rose-text);}
+  .news__cat{background:var(--tint);color:var(--rose-text);font-size:14px;font-weight:800;padding:2px 16px;border-radius:999px;}
+  .news__title{font-weight:700;}
+  #blog{margin-top:112px;}
+  .filters{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:40px;}
+  .filters button{min-height:48px;padding:0 24px;border-radius:999px;border:2px solid var(--rose);background:var(--white);color:var(--rose-text);font-family:var(--head);font-weight:700;font-size:15px;cursor:pointer;transition:background .2s ease,color .2s ease;}
+  .filters button.on,.filters button:hover{background:var(--cta);border-color:var(--cta);color:#fff;}
+  .blog__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  .b-card{display:block;background:var(--white);border-radius:28px;overflow:hidden;transition:transform .25s ease;}
+  .b-card:hover{transform:translateY(-4px);}
+  .b-card__thumb{aspect-ratio:3/2;position:relative;overflow:hidden;background:var(--tint);}
+  .b-card:nth-child(3n+2) .b-card__thumb{background:var(--butter);}
+  .b-card:nth-child(3n) .b-card__thumb{background:var(--mint);}
+  .b-card:nth-child(4) .b-card__thumb{background:var(--lav);}
+  .b-card__thumb::before{content:"";position:absolute;width:46%;aspect-ratio:1;border-radius:50%;right:-8%;bottom:-18%;background:rgba(255,255,255,.6);}
+  .b-card__thumb::after{content:"";position:absolute;width:18%;aspect-ratio:1;border-radius:50%;left:12%;top:16%;background:rgba(255,255,255,.75);}
+  .b-card__body{padding:20px 24px 26px;}
+  .b-meta{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--ink-soft);}
+  .tag{font-weight:800;padding:2px 14px;border-radius:999px;background:var(--tint);color:var(--rose-text);}
+  .b-card h3{margin-top:8px;font-size:18px;font-weight:700;line-height:1.6;text-wrap:pretty;}
+  .blog__more{text-align:center;margin-top:48px;}
+
+  /* ===== support ===== */
+  .support{background:var(--white);}
+  .support__grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:stretch;}
+  .s-card{border-radius:32px;padding:44px 40px;background:var(--base);display:flex;flex-direction:column;}
+  .s-card--vol{background:var(--mint);}
+  .s-card__head{display:flex;align-items:center;gap:16px;}
+  .s-card__icon{width:60px;height:60px;border-radius:50%;background:var(--white);display:grid;place-items:center;font-size:28px;}
+  .s-card h3{font-size:26px;font-weight:900;}
+  .s-card > p{margin-top:16px;}
+  .em{font-weight:800;color:var(--rose-text);background:linear-gradient(transparent 60%,var(--butter) 60%);}
+  .s-card > .btn{margin-top:24px;align-self:flex-start;}
+  .legal{margin-top:28px;background:var(--white);border-radius:20px;padding:22px 26px;}
+  .legal li{position:relative;padding-left:20px;font-size:15px;line-height:1.8;}
+  .legal li+li{margin-top:8px;}
+  .legal li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--rose);}
+  .note{margin-top:16px;font-size:15px;line-height:1.8;color:var(--ink-soft);}
+  .field{margin-top:18px;}
+  .field label{display:block;font-weight:700;font-size:15px;margin-bottom:6px;}
+  .req{color:var(--rose-text);margin-left:4px;}
+  .field input,.field textarea,.field select{width:100%;min-height:52px;font-family:inherit;font-size:16px;color:var(--ink);background:var(--white);border:2px solid transparent;border-radius:16px;padding:12px 18px;transition:border-color .2s ease;}
+  .field textarea{min-height:120px;resize:vertical;line-height:1.7;}
+  .field input:focus,.field textarea:focus,.field select:focus{outline:none;border-color:var(--rose);}
+  .agree{margin-top:18px;display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700;cursor:pointer;}
+  .agree input{width:20px;height:20px;accent-color:var(--cta);flex-shrink:0;}
+  form .btn{margin-top:24px;}
+
+  /* ===== contact ===== */
+  .contact{background:var(--base);}
+  .contact__card{position:relative;max-width:720px;margin:72px auto 0;background:var(--white);border-radius:32px;padding:56px 48px 48px;}
+  .contact__icon{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;background:var(--cta);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 6px var(--base);}
+  .contact__card .field input,.contact__card .field textarea,.contact__card .field select{background:var(--base);}
+
+  /* ===== footer ===== */
+  footer{background:var(--white);padding:96px 0 32px;}
+  .foot__grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:48px;}
+  .foot__tag{margin-top:10px;font-family:var(--head);font-weight:700;color:var(--rose-text);}
+  footer .sns{margin-top:16px;margin-left:-8px;}
+  .foot h4{font-size:16px;color:var(--rose-text);letter-spacing:.08em;margin-bottom:10px;}
+  .foot__menu a,.foot__contact a{display:inline-block;padding:4px 0;font-size:15px;font-weight:700;transition:color .2s ease;}
+  .foot__menu a:hover,.foot__contact a:hover{color:var(--rose-text);}
+  .foot__bottom{margin-top:56px;padding-top:24px;border-top:2px dashed var(--tint);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px;color:var(--ink-soft);}
+  .foot__bottom a{text-decoration:underline;}
+
+  .to-top{position:fixed;right:20px;bottom:20px;z-index:40;width:52px;height:52px;border-radius:50%;background:var(--cta);color:#fff;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .3s ease,transform .2s ease,background .2s ease;}
+  .to-top.show{opacity:1;visibility:visible;}
+  .to-top:hover{background:var(--cta-dark);transform:translateY(-3px);}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease;}
+  .reveal.in{opacity:1;transform:none;}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;}
+    *{transition:none!important;}
+  }
+
+  /* ===== responsive ===== */
+  @media (max-width:1180px){
+    .nav__links .sns{display:none;}
+  }
+  @media (max-width:1000px){
+    .nav{height:72px;padding:0 20px;}
+    .nav__links{display:none;}
+    .burger{display:flex;}
+    .wrap{padding:0 24px;}
+    section{padding:88px 0;}
+    .about__inner{grid-template-columns:1fr;gap:56px;}
+    .support__grid{grid-template-columns:1fr;}
+    .blog__grid{grid-template-columns:repeat(2,1fr);}
+    .kpi__grid{grid-template-columns:repeat(2,1fr);max-width:520px;gap:20px;}
+    .foot__grid{grid-template-columns:1fr 1fr;}
+    .foot__grid > div:first-child{grid-column:1/-1;}
+  }
+  @media (max-width:1000px) and (min-width:761px){
+    .hero h1{font-size:clamp(36px,5vw,52px);}
+  }
+  @media (max-width:760px){
+    body{font-size:16px;line-height:1.85;}
+    .hero__inner{display:block;min-height:0;padding:0;}
+    .hero__visual{height:372px;}
+    .hero__circle{width:300px;bottom:24px;}
+    .hero__circle::before{width:76px;height:76px;left:-6px;top:24px;}
+    .hero__circle::after{width:44px;height:44px;right:6px;top:70px;}
+    .hero__portrait{height:300px;}
+    .hero__txt{padding:16px 24px 32px;}
+    .bubble{font-size:15px;padding:6px 18px;}
+    .bubble::after{left:28px;top:-12px;bottom:auto;width:18px;height:14px;clip-path:polygon(0 100%,100% 100%,30% 0);}
+    .hero__name{margin-top:12px;gap:10px;}
+    .hero__name b{font-size:24px;}
+    .hero__name span{font-size:14px;letter-spacing:.14em;}
+    .hero h1{margin-top:6px;font-size:clamp(34px,10vw,42px);}
+    .hero__sub{margin-top:14px;font-size:16px;line-height:1.75;}
+    .btn-row{margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+    .btn-row .btn{padding:0 10px;min-height:52px;font-size:16px;}
+    .study{margin-top:24px;width:100%;}
+    .wave{height:40px;}
+    section{padding:72px 0;}
+    .kpi{padding:40px 0 72px;}
+    .kpi__grid{gap:16px;}
+    .kpi__item .num{font-size:40px;}
+    .kpi__item .label{font-size:15px;}
+    .sec-head{margin-bottom:40px;}
+    .sec-head h2{font-size:30px;}
+    .about{padding:72px 0 88px;}
+    .about__photo img{border-radius:28px;border-width:6px;}
+    .about__photo::before{right:-12px;top:-16px;width:100px;height:100px;}
+    .about__badge{left:16px;font-size:15px;padding:8px 20px;}
+    .about__txt h3{font-size:28px;}
+    .about__title{font-size:14px;padding:4px 14px;border-radius:14px;}
+    .say{padding:20px 22px;}
+    .say::before{left:40px;top:-14px;width:22px;height:16px;clip-path:polygon(0 100%,50% 0,100% 100%);}
+    .policy__grid{grid-template-columns:1fr;gap:24px;}
+    .p-card__top{padding:20px 22px;gap:14px;}
+    .p-card__no{width:48px;height:48px;font-size:18px;}
+    .p-card h3{font-size:21px;}
+    .p-card p{padding:20px 22px 26px;}
+    .news__item{border-radius:28px;padding:20px 24px;gap:8px 14px;}
+    .news__title{width:100%;}
+    #blog{margin-top:80px;}
+    .filters{gap:6px;}
+    .filters button{padding:0 16px;}
+    .blog__grid{grid-template-columns:1fr;gap:24px;}
+    .b-card__thumb{aspect-ratio:16/9;}
+    .s-card{padding:32px 22px;border-radius:28px;}
+    .s-card h3{font-size:22px;}
+    .legal{padding:18px 18px;}
+    .contact__card{padding:48px 22px 32px;border-radius:28px;}
+    .foot__grid{grid-template-columns:1fr;gap:32px;}
+  }
+  @media (max-width:360px){
+    .btn-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body id="top">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18.9 1.2h3.7l-8.1 9.3L24 22.8h-7.5l-5.9-7.7-6.7 7.7H.2l8.7-9.9L0 1.2h7.7l5.3 7 6-7Zm-1.3 19.4h2L6.6 3.3H4.4l13.2 17.3Z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2Zm0 1.8c-3.1 0-3.5 0-4.8.1-1.1.1-1.5.2-1.9.3-.5.2-.8.4-1.1.7-.3.3-.5.6-.7 1.1-.1.4-.3.8-.3 1.9-.1 1.3-.1 1.6-.1 4.8s0 3.5.1 4.8c.1 1.1.2 1.5.3 1.9.2.5.4.8.7 1.1.3.3.6.5 1.1.7.4.1.8.3 1.9.3 1.3.1 1.6.1 4.8.1s3.5 0 4.8-.1c1.1-.1 1.5-.2 1.9-.3.5-.2.8-.4 1.1-.7.3-.3.5-.6.7-1.1.1-.4.3-.8.3-1.9.1-1.3.1-1.6.1-4.8s0-3.5-.1-4.8c-.1-1.1-.2-1.5-.3-1.9-.2-.5-.4-.8-.7-1.1-.3-.3-.6-.5-1.1-.7-.4-.1-.8-.3-1.9-.3-1.3-.1-1.6-.1-4.8-.1Zm0 3.1a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 8.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Zm6.4-8.4a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0Z"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.2 31.2 0 0 0 0 12a31.2 31.2 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.2 31.2 0 0 0 24 12a31.2 31.2 0 0 0-.5-5.8ZM9.5 15.6V8.4L15.8 12l-6.3 3.6Z"/></symbol>
+</svg>
+
+<header>
+  <div class="nav">
+    <a class="logo" href="#top"><span class="logo__badge">中</span>中村幸信</a>
+    <nav class="nav__links" aria-label="メインメニュー">
+      <a href="#about">私について</a>
+      <a href="#policy">政策</a>
+      <a href="#news">最新情報</a>
+      <a href="#blog">ブログ</a>
+      <a class="cta" href="#support">サポート</a>
+      <a href="#contact">お問い合わせ</a>
+      <a href="#">勉強部屋</a>
+      <div class="sns">
+        <a href="https://x.com/cpa_man_10969" target="_blank" rel="noopener" aria-label="X"><svg><use href="#i-x"/></svg></a>
+        <a href="https://www.instagram.com/cpa_man_10969/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+        <a href="https://www.youtube.com/@cpa_man_10969" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+      </div>
+    </nav>
+    <button class="burger" id="burger" aria-label="メニュー" aria-expanded="false" aria-controls="mMenu"><span></span><span></span><span></span></button>
+  </div>
+  <nav class="m-menu" id="mMenu" aria-label="モバイルメニュー">
+    <a href="#about">私について</a>
+    <a href="#policy">政策</a>
+    <a href="#news">最新情報</a>
+    <a href="#blog">ブログ</a>
+    <a class="cta" href="#support">サポート</a>
+    <a href="#contact">お問い合わせ</a>
+    <a href="#">勉強部屋</a>
+    <div class="sns">
+      <a href="https://x.com/cpa_man_10969" target="_blank" rel="noopener" aria-label="X"><svg><use href="#i-x"/></svg></a>
+      <a href="https://www.instagram.com/cpa_man_10969/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+      <a href="https://www.youtube.com/@cpa_man_10969" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+    </div>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero__inner">
+    <div class="hero__visual">
+      <div class="hero__circle" aria-hidden="true"></div>
+      <img class="hero__portrait" src="../assets/img/nakamura_portrait_cutout.webp" alt="中村幸信ポートレート">
+    </div>
+    <div class="hero__txt">
+      <span class="bubble">公認会計士 × 政治</span>
+      <p class="hero__name"><b>中村 幸信</b><span>なかむら ゆきのぶ</span></p>
+      <h1><span class="l">チェックの力で</span><span class="l"><span class="hl">政治を再生する</span></span></h1>
+      <p class="hero__sub">監査法人所属の現役公認会計士として、<br>もっと住みやすい街づくりを考えます。</p>
+      <div class="btn-row">
+        <a class="btn btn-cta" href="#policy">政策を見る</a>
+        <a class="btn btn-ghost" href="#contact">お問い合わせ</a>
+      </div>
+      <a class="study" href="#">
+        <img src="../assets/img/nakamura_illust_sm.png" alt="中村幸信イラスト">
+        <span><b>中村幸信の勉強部屋はこちら</b><small>たのしく学べるコンテンツを準備中!</small></span>
+      </a>
+    </div>
+  </div>
+</div>
+<svg class="wave" style="background:var(--base);color:#fff" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C180,8 360,8 540,36 C720,64 900,64 1080,36 C1260,8 1380,16 1440,28 L1440,72 L0,72 Z"/></svg>
+
+<!-- KPI -->
+<section class="kpi" aria-label="数字">
+  <div class="wrap">
+    <div class="kpi__grid">
+      <div class="kpi__item reveal"><div class="num">10<small>年以上</small></div><div class="label">監査経験年数</div></div>
+      <div class="kpi__item reveal"><div class="num">100<small>社+</small></div><div class="label">クライアント数</div></div>
+      <div class="kpi__item reveal"><div class="num">20<small>社+</small></div><div class="label">上場企業経験</div></div>
+      <div class="kpi__item reveal"><div class="num">∞</div><div class="label">働く意欲</div></div>
+    </div>
+  </div>
+</section>
+<svg class="wave" style="background:#fff;color:#fff4d6" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 C240,64 480,0 720,28 C960,56 1200,8 1440,36 L1440,72 L0,72 Z"/></svg>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="en">About</span>
+      <h2>私について</h2>
+    </div>
+    <div class="about__inner">
+      <div class="about__photo reveal">
+        <img src="../assets/img/nakamura_speech.jpg" alt="演説する中村幸信">
+        <span class="about__badge">再生の道　中村 幸信</span>
+      </div>
+      <div class="about__txt reveal">
+        <h3>中村 幸信</h3>
+        <span class="about__title">公認会計士（Certified Public Accountant）</span>
+        <p>1991年生まれ、鹿児島県大島郡徳之島出身。法政大学経営学部経営学科卒業。大学在学中の2014年に公認会計士試験に合格。太陽有限責任監査法人（Grant Thorntonグループ）にて上場企業20社以上の監査を担当。現在は太陽グラントソントン・アドバイザーズ株式会社に出向中。</p>
+        <p class="say">4人の子どもの父として、人口減少社会を迎えるこれからの日本で、すべての世代が安心して暮らせる社会を目指し、現役公認会計士の専門知識を活かして政治・行政のムダを省き効率化を行い、より住みやすい街を目指して活動中。</p>
+        <a class="btn btn-cta" href="#contact">お問い合わせ</a>
+      </div>
+    </div>
+  </div>
+</section>
+<svg class="wave" style="background:#fff4d6;color:#fff" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0,44 C200,12 420,12 640,40 C860,68 1120,60 1440,24 L1440,72 L0,72 Z"/></svg>
+
+<!-- POLICY -->
+<section class="policy" id="policy">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="en">POLICY</span>
+      <h2>政策</h2>
+      <p>政治の世界の？に、あなたの当たり前として以下を持ち込みます。</p>
+    </div>
+    <div class="policy__grid">
+      <article class="p-card reveal">
+        <div class="p-card__top"><span class="p-card__no">01</span><h3>政治を分かりやすく、<wbr>面白く！</h3></div>
+        <p>"政治のニュースは難しい！"そんなあなたの声に分かりやすく面白く政治を解説することで、"なるほど！"、"そうなんだ！"を作り出すことで、政治への興味関心を引き出します。</p>
+      </article>
+      <article class="p-card reveal">
+        <div class="p-card__top"><span class="p-card__no">02</span><h3>政策の徹底した<wbr>チェックを<wbr>実施する！</h3></div>
+        <p>二元代表制におけるチェック機能を正しく実現し、行政のムダを見える化します。そうすることで、みんなの声で行政のムダを省き、使えるお金を作りだすことで、いまある良い政策の強化・新たな投資をするための予算を作り出します。</p>
+      </article>
+      <article class="p-card reveal">
+        <div class="p-card__top"><span class="p-card__no">03</span><h3>複雑な仕組みの<wbr>見える化・<wbr>分かる化！</h3></div>
+        <p>政治資金やあらゆる行政の複雑な仕組みを100社以上の監査の経験から、批判だけでなくシンプルな改善案を提案します。誰でもできる、無駄なくできることで、自治体・住民双方にとってより良い仕組みの最適化を進めます。</p>
+      </article>
+      <article class="p-card reveal">
+        <div class="p-card__top"><span class="p-card__no">04</span><h3>短期で実現する！</h3></div>
+        <p>再生の道は多選の制限（２期８年まで）を掲げています。仕事は期限を決めてやるもの。そんな民間の当たり前を政治の世界でも徹底します。</p>
+      </article>
+    </div>
+  </div>
+</section>
+<svg class="wave" style="background:#fff;color:#fdf3f0" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C180,8 360,8 540,36 C720,64 900,64 1080,36 C1260,8 1380,16 1440,28 L1440,72 L0,72 Z"/></svg>
+
+<!-- NEWS + BLOG -->
+<section class="feed" id="news">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="en">NEWS</span>
+      <h2>最新情報</h2>
+    </div>
+    <div class="news__item">
+      <span class="news__date">2026.07.01</span>
+      <span class="news__cat">お知らせ</span>
+      <span class="news__title">公式ホームページをリニューアル公開しました</span>
+    </div>
+
+    <div id="blog">
+      <div class="sec-head">
+        <span class="en">BLOG</span>
+        <h2>ブログ</h2>
+      </div>
+      <div class="filters">
+        <button class="on" type="button">すべて</button>
+        <button type="button">政治</button>
+        <button type="button">活動</button>
+        <button type="button">その他</button>
+      </div>
+      <div class="blog__grid">
+        <a href="#" class="b-card reveal"><div class="b-card__thumb"></div><div class="b-card__body"><div class="b-meta"><span class="tag">政治</span><span>2026.06.20</span></div><h3>二元代表制のチェック機能とは何か</h3></div></a>
+        <a href="#" class="b-card reveal"><div class="b-card__thumb"></div><div class="b-card__body"><div class="b-meta"><span class="tag">活動</span><span>2026.06.10</span></div><h3>街頭活動で伺った子育て世代の声</h3></div></a>
+        <a href="#" class="b-card reveal"><div class="b-card__thumb"></div><div class="b-card__body"><div class="b-meta"><span class="tag">政治</span><span>2026.05.28</span></div><h3>行政のムダを"見える化"する3つの視点</h3></div></a>
+        <a href="#" class="b-card reveal"><div class="b-card__thumb"></div><div class="b-card__body"><div class="b-meta"><span class="tag">その他</span><span>2026.05.15</span></div><h3>公認会計士が政治を志した理由</h3></div></a>
+        <a href="#" class="b-card reveal"><div class="b-card__thumb"></div><div class="b-card__body"><div class="b-meta"><span class="tag">活動</span><span>2026.05.02</span></div><h3>徳之島から東京へ ― これまでの歩み</h3></div></a>
+        <a href="#" class="b-card reveal"><div class="b-card__thumb"></div><div class="b-card__body"><div class="b-meta"><span class="tag">政治</span><span>2026.04.20</span></div><h3>政治資金の透明化に必要なこと</h3></div></a>
+      </div>
+      <div class="blog__more"><a class="btn btn-ghost" href="https://note.com/cpa_man_10969" target="_blank" rel="noopener">noteで全記事を見る →</a></div>
+    </div>
+  </div>
+</section>
+<svg class="wave" style="background:#fdf3f0;color:#fff" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0,32 C240,64 480,0 720,28 C960,56 1200,8 1440,36 L1440,72 L0,72 Z"/></svg>
+
+<!-- SUPPORT -->
+<section class="support" id="support">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="en">Support</span>
+      <h2>サポート</h2>
+      <p>活動を支えてくださる皆さまのご支援をお待ちしております。</p>
+    </div>
+    <div class="support__grid">
+      <div class="s-card s-card--don reveal">
+        <div class="s-card__head"><span class="s-card__icon emoji" aria-hidden="true">💝</span><h3>寄付のご支援</h3></div>
+        <p>皆さまからのご寄付は、政治活動・政策研究・広報活動などに大切に活用させていただきます。</p>
+        <p>なお、本年の中村幸信後援会への寄付は<span class="em">寄付控除の対象外</span>となります。</p>
+        <a class="btn btn-cta" href="https://go2senkyo.com/donate/flow/195812" target="_blank" rel="noopener">寄付を行う</a>
+        <ul class="legal">
+          <li>政治資金規正法により、外国人・外国法人等からの寄付はお受けできません。</li>
+          <li>ご本人名義以外の寄付・匿名の寄付はお受けできません。</li>
+          <li>同一年中の寄付額が5万円を超える場合、寄付者の氏名・住所・職業等が政治資金収支報告書に記載され、公表されます。</li>
+        </ul>
+        <p class="note">※このほか政治献金には法律上の規制があります。詳しくは総務省や都選管にお問い合わせください。</p>
+      </div>
+      <div class="s-card s-card--vol reveal">
+        <div class="s-card__head"><span class="s-card__icon emoji" aria-hidden="true">🤝</span><h3>ボランティア申し込み</h3></div>
+        <p>街頭活動・チラシ配布・調べもののお手伝いなど、様々な形（現地・リモート）でご参加いただけます。お気軽にお申し込みください。</p>
+        <form action="#" onsubmit="return false">
+          <div class="field"><label for="v-name">お名前<span class="req">*</span></label><input id="v-name" type="text" required></div>
+          <div class="field"><label for="v-mail">メールアドレス<span class="req">*</span></label><input id="v-mail" type="email" required></div>
+          <div class="field"><label for="v-msg">メッセージ</label><textarea id="v-msg"></textarea></div>
+          <label class="agree"><input type="checkbox">プライバシーポリシーに同意する</label>
+          <button class="btn btn-cta btn-block" type="submit">申し込む</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+<svg class="wave" style="background:#fff;color:#fdf3f0" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0,44 C200,12 420,12 640,40 C860,68 1120,60 1440,24 L1440,72 L0,72 Z"/></svg>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="en">Contact</span>
+      <h2>お問い合わせ</h2>
+      <p>みなさまからのご意見を気軽にご連絡ください。</p>
+    </div>
+    <div class="contact__card reveal">
+      <span class="contact__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 7 9 6 9-6"/></svg></span>
+      <form action="#" onsubmit="return false">
+        <div class="field" style="margin-top:0"><label for="c-name">お名前<span class="req">*</span></label><input id="c-name" type="text" required></div>
+        <div class="field"><label for="c-mail">メールアドレス<span class="req">*</span></label><input id="c-mail" type="email" required></div>
+        <div class="field"><label for="c-sub">件名</label>
+          <select id="c-sub">
+            <option>選択してください</option>
+            <option>HPについて</option>
+            <option>政策について</option>
+            <option>SNSなどの発信について</option>
+            <option>サポートについて</option>
+            <option>政治・経済のニュースについて</option>
+            <option>その他</option>
+          </select>
+        </div>
+        <div class="field"><label for="c-body">お問い合わせ内容<span class="req">*</span></label><textarea id="c-body" required></textarea></div>
+        <label class="agree"><input type="checkbox">プライバシーポリシーに同意する</label>
+        <p class="note">※すべてのお問い合わせに回答することは難しい点はあらかじめご了承ください。</p>
+        <button class="btn btn-cta btn-block" type="submit">送信する</button>
+      </form>
+    </div>
+  </div>
+</section>
+<svg class="wave" style="background:#fdf3f0;color:#fff" viewBox="0 0 1440 72" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C180,8 360,8 540,36 C720,64 900,64 1080,36 C1260,8 1380,16 1440,28 L1440,72 L0,72 Z"/></svg>
+
+<!-- FOOTER -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <a class="logo" href="#top"><span class="logo__badge">中</span>中村幸信</a>
+        <p class="foot__tag">チェックの力で 政治を再生する</p>
+        <div class="sns">
+          <a href="https://x.com/cpa_man_10969" target="_blank" rel="noopener" aria-label="X"><svg><use href="#i-x"/></svg></a>
+          <a href="https://www.instagram.com/cpa_man_10969/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+          <a href="https://www.youtube.com/@cpa_man_10969" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+        </div>
+      </div>
+      <div class="foot__menu">
+        <h4>メニュー</h4>
+        <ul>
+          <li><a href="#about">私について</a></li>
+          <li><a href="#news">最新情報</a></li>
+          <li><a href="#policy">政策</a></li>
+          <li><a href="#blog">ブログ</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+          <li><a href="#support">サポート</a></li>
+          <li><a href="#">勉強部屋</a></li>
+        </ul>
+      </div>
+      <div class="foot__contact">
+        <h4>お問い合わせ</h4>
+        <ul>
+          <li><a href="mailto:info@nakamura-yukinobu.jp">info@nakamura-yukinobu.jp</a></li>
+          <li><a href="#contact">お問い合わせフォーム</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <span>運営：中村幸信後援会（お問い合わせ：info@nakamura-yukinobu.jp）</span>
+      <span>© 2026 Yukinobu Nakamura. All Rights Reserved.　<a href="#">プライバシーポリシー</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="to-top" href="#top" aria-label="トップへ戻る">
+  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+</a>
+
+<script>
+  const burger=document.getElementById('burger'),mMenu=document.getElementById('mMenu');
+  function setMenu(o){mMenu.classList.toggle('open',o);burger.classList.toggle('on',o);burger.setAttribute('aria-expanded',o);}
+  burger.addEventListener('click',()=>setMenu(!mMenu.classList.contains('open')));
+  mMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+  document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  }));
+  const tt=document.querySelector('.to-top');
+  addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>600),{passive:true});
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  }else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));}
+</script>
+<div id="sample-badge" role="note" style="position:fixed;left:12px;bottom:12px;z-index:2147483000;background:rgba(17,17,17,.88);color:#fff;font:600 14px/1.4 'Noto Sans JP',sans-serif;padding:8px 14px;border-radius:8px;pointer-events:none">デザイン見本：ブログ記事・フォームはダミーです</div>
+<script>if(window.self!==window.top){var sb=document.getElementById('sample-badge');if(sb)sb.remove();}</script>
+</body>
+</html>

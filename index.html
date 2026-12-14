@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex,nofollow" />
+<title>中村幸信 公式サイト｜デザイン案 11パターン</title>
+<meta name="description" content="中村幸信 公式ホームページのデザイン案。同じ内容を11種類のデザインで見比べられます。" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="中村幸信 公式サイト｜デザイン案 11パターン" />
+<meta property="og:image" content="assets/img/ogp-v2.png" />
+<link rel="icon" href="assets/img/favicon.png" type="image/png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0e1116; --panel:#171c24; --panel-2:#1f2630; --line:#2c3541;
+    --text:#eef2f7; --muted:#b4bfcc; --accent:#8b6cf0; --accent-2:#22d3ee;
+    --shell-h:150px;
+  }
+  *,*::before,*::after{box-sizing:border-box; margin:0; padding:0;}
+  html,body{height:100%;}
+  body{font-family:'Inter','Noto Sans JP',sans-serif; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased; overflow:hidden;}
+  a{color:inherit; text-decoration:none;}
+  button{font:inherit; color:inherit;}
+  :focus-visible{outline:3px solid var(--accent-2); outline-offset:2px;}
+
+  /* ---------- Header ---------- */
+  .shell{position:fixed; inset:0 0 auto 0; z-index:20; background:#11151c; border-bottom:1px solid var(--line);}
+  .shell__top{display:flex; align-items:center; gap:16px; padding:12px 20px 10px;}
+  .brand{display:flex; align-items:center; gap:12px; min-width:0; margin-right:auto;}
+  .brand__mark{width:36px; height:36px; flex:none; border-radius:10px; background:linear-gradient(135deg,#7c5ccc,#22d3ee); display:grid; place-items:center; font-weight:900; color:#fff; font-size:17px;}
+  .brand__title{font-size:18px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0;}
+  .ctrl{display:flex; align-items:center; gap:8px; flex:none;}
+  .count{font-size:14px; font-weight:700; color:var(--muted); font-variant-numeric:tabular-nums; padding:0 6px;}
+  .iconbtn{width:44px; height:44px; border-radius:10px; border:1px solid var(--line); background:var(--panel); display:grid; place-items:center; font-size:22px; line-height:1; cursor:pointer; transition:.18s;}
+  .iconbtn:hover{background:var(--panel-2); border-color:#46536a;}
+  .open-new{display:inline-flex; align-items:center; gap:6px; min-height:44px; padding:0 18px; border-radius:10px; background:var(--accent); color:#fff; font-size:15px; font-weight:700; white-space:nowrap; transition:.18s;}
+  .open-new:hover{background:#9d82f5;}
+
+  /* ---------- Tabs ---------- */
+  .tabs{display:flex; gap:10px; overflow-x:auto; overflow-y:hidden; padding:2px 20px 14px; scroll-snap-type:x proximity; scrollbar-width:thin; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain;}
+  .tabs::-webkit-scrollbar{height:6px;}
+  .tabs::-webkit-scrollbar-thumb{background:#38424f; border-radius:99px;}
+  .tab{flex:none; display:flex; align-items:stretch; background:var(--panel); border:1px solid var(--line); border-radius:12px; position:relative; scroll-snap-align:center; transition:.18s;}
+  .tab:hover{background:var(--panel-2); border-color:#46536a;}
+  .tab__sel{display:block; text-align:left; background:none; border:0; cursor:pointer; padding:10px 8px 10px 14px; min-width:200px; max-width:280px;}
+  .tab__no{display:block; font-size:14px; font-weight:800; letter-spacing:.08em; color:var(--muted);}
+  .tab__name{display:block; font-size:16px; font-weight:800; line-height:1.35; margin-top:2px; white-space:nowrap;}
+  .tab__desc{display:block; font-size:14px; line-height:1.45; color:var(--muted); margin-top:2px; white-space:nowrap;}
+  .tab__open{display:grid; place-items:center; width:44px; flex:none; border-left:1px solid var(--line); color:var(--muted); font-size:18px; border-radius:0 12px 12px 0; transition:.18s;}
+  .tab__open:hover{color:#fff; background:rgba(139,108,240,.35);}
+  .tab.is-active{background:linear-gradient(135deg,rgba(124,92,204,.32),rgba(34,211,238,.14)); border-color:var(--accent);}
+  .tab.is-active .tab__no{color:#d6c9ff;}
+  .tab.is-active .tab__desc{color:#d9e1ea;}
+  .tab.is-active::after{content:""; position:absolute; left:14px; right:14px; bottom:-9px; height:3px; border-radius:99px; background:linear-gradient(90deg,var(--accent),var(--accent-2));}
+
+  /* ---------- Viewer ---------- */
+  .viewer{position:fixed; left:0; right:0; bottom:0; top:var(--shell-h); background:#fff;}
+  iframe{width:100%; height:100%; border:0; display:block; background:#fff;}
+  .loader{position:absolute; inset:0; display:grid; place-content:center; justify-items:center; gap:14px; background:var(--bg); color:var(--muted); font-size:15px; z-index:2; transition:opacity .3s;}
+  .loader.hide{opacity:0; pointer-events:none;}
+  .spin{width:30px; height:30px; border:3px solid #2a333f; border-top-color:var(--accent-2); border-radius:50%; animation:sp 1s linear infinite;}
+  @keyframes sp{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion:reduce){ .spin{animation:none;} .tabs{scroll-behavior:auto;} }
+
+  @media (max-width:640px){
+    .shell__top{padding:10px 12px 8px; gap:8px;}
+    .brand__mark{display:none;}
+    .brand__title{font-size:15px;}
+    .t-long{display:none;}
+    .count{padding:0 2px;}
+    .open-new{padding:0 12px; font-size:14px;}
+    .open-new .lbl-long{display:none;}
+    .tabs{padding:2px 12px 12px; gap:8px;}
+    .tab__sel{min-width:176px; padding:8px 6px 8px 12px;}
+    .tab__name{font-size:15px;}
+  }
+  @media (min-width:641px){ .open-new .lbl-short{display:none;} }
+</style>
+</head>
+<body>
+
+<header class="shell" id="shell">
+  <div class="shell__top">
+    <div class="brand">
+      <div class="brand__mark" aria-hidden="true">中</div>
+      <div class="brand__title"><span class="t-long">中村幸信 公式サイト </span>デザイン案</div>
+    </div>
+    <div class="ctrl">
+      <span class="count" id="count">01 / 11</span>
+      <button class="iconbtn" id="prev" aria-label="前の案">‹</button>
+      <button class="iconbtn" id="next" aria-label="次の案">›</button>
+      <a class="open-new" id="openNew" href="patterns/pattern-01.html" target="_blank" rel="noopener"><span class="lbl-long">この案を新しいタブで開く</span><span class="lbl-short">別タブ</span> ↗</a>
+    </div>
+  </div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="デザイン案"></div>
+</header>
+
+<div class="viewer">
+  <div class="loader" id="loader"><div class="spin"></div><div>読み込み中…</div></div>
+  <iframe id="frame" title="デザインプレビュー" src="patterns/pattern-01.html"></iframe>
+</div>
+
+<script>
+  const PATTERNS = [
+    {no:"01", name:"Purple Premium", desc:"紫グラデ・プレミアム"},
+    {no:"02", name:"Corporate Navy", desc:"紺 × ゴールド・端正な信頼感"},
+    {no:"03", name:"Minimal Mono",   desc:"ミニマル・モノクローム"},
+    {no:"04", name:"Warm Earth",     desc:"深緑 × ベージュ・温かみ"},
+    {no:"05", name:"Editorial",      desc:"雑誌エディトリアル・力強い"},
+    {no:"06", name:"Civic Blue",     desc:"爽やか市民ブルー"},
+    {no:"07", name:"Passion Red",    desc:"力強い訴求型・大判写真×深紅"},
+    {no:"08", name:"和モダン Wa",     desc:"藍色・和の品格"},
+    {no:"09", name:"Soft Pastel",    desc:"やさしいパステル・親しみ"},
+    {no:"10", name:"Fresh Green",    desc:"若手刷新・クリーン・前進感"},
+    {no:"11", name:"Lavender Tech",  desc:"薄ラベンダー・プロダクトLP型"},
+  ];
+  const $ = id => document.getElementById(id);
+  const tabsEl = $('tabs'), frame = $('frame'), loader = $('loader'), openNew = $('openNew'), count = $('count');
+  const src = p => `patterns/pattern-${p.no}.html`;
+  let current = 0;
+
+  PATTERNS.forEach((p, i) => {
+    const t = document.createElement('div');
+    t.className = 'tab';
+    t.innerHTML =
+      `<button class="tab__sel" role="tab" aria-selected="false">` +
+        `<span class="tab__no">PATTERN ${p.no}</span><span class="tab__name">${p.name}</span><span class="tab__desc">${p.desc}</span>` +
+      `</button>` +
+      `<a class="tab__open" href="${src(p)}" target="_blank" rel="noopener" aria-label="${p.name} を新しいタブで開く" title="新しいタブで開く">↗</a>`;
+    t.querySelector('.tab__sel').addEventListener('click', () => select(i));
+    tabsEl.appendChild(t);
+  });
+  const tabEls = [...tabsEl.children];
+
+  function select(i){
+    current = (i + PATTERNS.length) % PATTERNS.length;
+    const p = PATTERNS[current];
+    loader.classList.remove('hide');
+    frame.src = src(p);
+    openNew.href = src(p);
+    count.textContent = `${p.no} / ${PATTERNS.length}`;
+    tabEls.forEach((t, k) => {
+      t.classList.toggle('is-active', k === current);
+      t.querySelector('.tab__sel').setAttribute('aria-selected', k === current);
+    });
+    const t = tabEls[current];
+    tabsEl.scrollTo({left: t.offsetLeft - (tabsEl.clientWidth - t.offsetWidth) / 2, behavior: 'smooth'});
+    history.replaceState(null, '', `#p${p.no}`);
+  }
+  frame.addEventListener('load', () => loader.classList.add('hide'));
+  $('prev').addEventListener('click', () => select(current - 1));
+  $('next').addEventListener('click', () => select(current + 1));
+  document.addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('input,textarea,select')) return;
+    if (e.key === 'ArrowLeft') select(current - 1);
+    if (e.key === 'ArrowRight') select(current + 1);
+  });
+
+  // ヘッダーの実際の高さに合わせてプレビュー領域を配置
+  const shell = $('shell');
+  const fit = () => document.documentElement.style.setProperty('--shell-h', shell.offsetHeight + 'px');
+  new ResizeObserver(fit).observe(shell); fit();
+
+  const m = (location.hash.match(/#p(\d{2})/) || [])[1];
+  const start = m ? PATTERNS.findIndex(p => p.no === m) : 0;
+  select(start >= 0 ? start : 0);
+</script>
+</body>
+</html>

@@ -163,8 +163,9 @@
   .promo-label{display:block; font-weight:900; font-size:16px; line-height:1.45;}
   .promo-sub{display:block; font-size:14px; line-height:1.45; opacity:.88;}
   .hero-photo{
-    position:absolute; z-index:1; bottom:0; right:max(24px, calc((100vw - 1360px)/2 - 40px));
-    height:min(92%, 58vw); max-height:900px; width:auto; max-width:none;
+    /* .hero-inner(最大1360px・中央寄せ)が基準。文字側(最大約660px)と重ならないよう高さに上限 */
+    position:absolute; z-index:1; bottom:0; right:24px;
+    height:min(92%, 58vw); max-height:820px; width:auto; max-width:none;
     filter:drop-shadow(0 30px 50px rgba(0,0,0,.35));
   }
 
